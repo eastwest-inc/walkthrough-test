@@ -1,0 +1,11 @@
+{
+ "size": 1280,
+ "metersPerPixel": 31.16819011780501,
+ "summitPixel": [
+  640,
+  640
+ ],
+ "heightScale": 0.0625,
+ "encoding": "height_m = (R*256+G)/16",
+ "note": "北が上・東が右。山頂=中央。SRTM（米国地質調査所USGS）由来、AWS Terrain Tiles から取得・加工"
+}
