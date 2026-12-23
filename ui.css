@@ -34,11 +34,16 @@ h1 { font-size: clamp(24px, 3.1vw, 42px); line-height: 1.35; font-weight: 700; l
 @media (max-width: 1180px) { #guide { flex-direction: column; gap: 4px; } #guide dl { grid-template-columns: 92px auto; } }
 .ready #guide { opacity: 1; } .nohud #guide { opacity: 0; }
 /* 指で使う画面（スマートフォン・タブレット） */
-#how, #tb, #spots, #stick, #look { display: none; }
+#rate, #how, #tb, #spots, #stick, #look { display: none; }
 .touch { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; overscroll-behavior: none; -webkit-tap-highlight-color: transparent; }
 .touch #guide { display: none; } .touch #credit { max-width: none; font-size: 10px; margin-top: 14px; }
 .touch #title { padding: 14vh max(20px, env(safe-area-inset-right)) max(20px, calc(env(safe-area-inset-bottom) + 10px)) max(20px, env(safe-area-inset-left)); }
 .touch.ready #how { display: grid; grid-template-columns: auto 1fr; gap: 3px 14px; margin-top: 18px; font-size: 13px; line-height: 1.6; } #how div { display: contents; } #how dt { font-weight: 700; white-space: nowrap; } #how dd { color: rgba(243, 239, 232, .84); }
+/* 毎秒のコマ数の切り替え。「歩きはじめる」の横に置く */
+.touch.ready #rate { display: inline-grid; } #rate { position: relative; grid-template-columns: 1fr 1fr; width: 134px; height: 50px; margin: 20px 0 0 10px; padding: 3px; vertical-align: top; border-radius: 3px; background: rgba(9, 10, 15, .5); box-shadow: inset 0 0 0 1px var(--line); touch-action: none; }
+#rate::before { content: ""; position: absolute; left: 3px; top: 3px; bottom: 3px; width: calc(50% - 3px); border-radius: 2px; background: var(--ink); transition: transform .32s cubic-bezier(.3, 0, .2, 1); } #rate[data-fps="60"]::before { transform: translateX(100%); }
+#rate label { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.25; cursor: pointer; transition: color .32s; } #rate b { font-size: 15px; } #rate small { font-size: 10.5px; } #rate input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+#rate[data-fps="30"] label:first-child, #rate[data-fps="60"] label:last-child { color: #14151b; } #rate:focus-within:has(:focus-visible) { outline: 2px solid var(--lamp); outline-offset: 3px; }
 .touch #hud { right: max(16px, env(safe-area-inset-right)); top: max(14px, env(safe-area-inset-top)); } .touch #tod { width: 120px; height: 32px; }
 .touch.walking #tb { display: flex; } #tb { position: fixed; left: max(12px, env(safe-area-inset-left)); right: max(12px, env(safe-area-inset-right)); top: max(10px, env(safe-area-inset-top)); gap: 8px; pointer-events: none; }
 #tb button, #spots button { min-height: 42px; border: 0; border-radius: 3px; background: rgba(9, 10, 15, .46); color: var(--ink); font: inherit; font-size: 13px; line-height: 1.3; cursor: pointer; pointer-events: auto; touch-action: manipulation; } #tb button { flex: 1 1 0; max-width: 112px; padding: 0 6px; white-space: nowrap; } #tb-menu { margin-left: auto; }
