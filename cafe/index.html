@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- Three.js r188 (c) 2010-2026 three.js authors, MIT License（全文は下）。
+
+Three.js の利用条件
+The MIT License
+
+Copyright © 2010-2026 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>街角のギャラリーカフェ</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231d3148'/%3E%3Cpath d='M6 26V12l10-6 10 6v14h-6v-8h-8v8z' fill='%23f3efe8'/%3E%3C/svg%3E">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="./ui.css?v=2612240850">
+</head>
+<body class="loading">
+<canvas id="view" aria-label="一人称で歩ける3Dの風景"></canvas>
+<section id="title">
+  <h1></h1>
+  <div id="load"><div id="bar"><i></i></div><p id="step">準備しています</p></div>
+  <button id="go" type="button">歩きはじめる</button><button id="hdrb" type="button" aria-pressed="false" hidden>HDR表示にする</button>
+  <div id="rate" role="radiogroup" aria-label="毎秒のコマ数" data-fps="60"><label><input type="radio" name="fps" value="30"><b>30</b><small>熱を抑える</small></label><label><input type="radio" name="fps" value="60" checked><b>60</b><small>なめらか</small></label></div>
+  <dl id="how"><div><dt>左側をなぞる</dt><dd>歩く（大きくなぞると小走り）</dd></div><div><dt>右側をなぞる</dt><dd>見回す</dd></div><div><dt>2本の指で広げる</dt><dd>ズーム</dd></div></dl>
+  <p id="credit"></p>
+</section>
+<aside id="hud">
+  <output id="clock">16:48</output>
+  <input id="tod" type="range" min="0" max="1" step="0.001" value="0.3" aria-label="時刻">
+</aside>
+<section id="guide" aria-label="操作方法">
+  <dl>
+    <div><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>歩く（矢印キーも可）</dd></div>
+    <div><dt><kbd>Shift</kbd></dt><dd>小走り</dd></div>
+    <div><dt>マウス</dt><dd>見回す・ホイールでズーム</dd></div>
+    <div id="gspot"><dt><kbd>1</kbd> 〜 <kbd id="nspot">9</kbd></dt><dd>場所を移動</dd></div>
+  </dl>
+  <dl>
+    <div><dt><kbd>T</kbd><kbd>G</kbd></dt><dd>時刻を進める・戻す</dd></div>
+    <div><dt><kbd>M</kbd></dt><dd id="snd">音を消す</dd></div>
+    <div><dt><kbd>H</kbd></dt><dd>この案内を隠す</dd></div>
+    <div><dt><kbd>Esc</kbd></dt><dd>メニューに戻る</dd></div>
+  </dl>
+</section>
+<nav id="tb" aria-label="操作">
+  <button type="button" id="tb-spot" aria-expanded="false" aria-controls="spots">場所</button><button type="button" id="tb-time" aria-expanded="false" aria-controls="hud">時刻</button><button type="button" id="tb-snd">音を消す</button><button type="button" id="tb-menu">メニュー</button>
+</nav>
+<div id="spots" role="group" aria-label="場所を移動"></div>
+<div id="stick" aria-hidden="true"><i></i><span>歩く</span></div><div id="look" aria-hidden="true">なぞって見回す</div>
+<p id="err" hidden></p>
+<script type="module" src="./app.js?v=2612240850"></script>
+</body>
+</html>
